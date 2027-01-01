@@ -62,7 +62,7 @@ guncelle=dt=>{
    if(o.sb==="v"){
     const f=o.rampa?H_*Math.max(0,Math.min(1,-o.z/180)):H_;
     if(yuk>=f-35)taban=Math.max(taban,f);
-    else if(degisim>0&&o.s===serit&&o.z<-40){serit=eski;degisim=0;carp()}
+    else if(degisim>0&&o.s===serit&&o.z<-40){serit=eski;degisim=0;tamSerit=o.s-eski;tamSure=.25;carp()}
     else{o.vurdu=true;carp()}
    }else if(o.sb==="b"?yuk<45:o.sb==="u"?kay<=0&&yuk<150:kay<=0&&yuk<60){o.vurdu=true;carp()}
   }
@@ -77,6 +77,8 @@ guncelle=dt=>{
   else if(onceki>0&&!taban)cift=true;
  }
  if(t.x2>0)skor+=skor-s0;
+ if(tamKay&&yuk<=taban+1){tamKay=false;if(kay<=0)e0()}
+ if(tamSure>0){tamSure-=dt;const h=serit+tamSerit;if(!sb.some(o=>o.sb==="v"&&o.s===h&&o.z<30&&o.z+o.len>-30&&yuk<60)){const y=tamSerit;tamSure=0;gc0(y)}}
 };
 
 window.RAY=()=>[sb,ogeler,t];
@@ -86,12 +88,15 @@ zipla=()=>{
  if(taban>0&&Math.abs(yuk-taban)<12){vy=ZIP;cift=true;kay=0;yuk+=2;ses(300,.15,"square",700)}else z0();
  if(t.ayakkabi>0&&vy>0)vy*=1.3;
 };
+let tamKay=false,tamSerit=0,tamSure=0;
+const gc0=gec;
+gec=y=>{const o=serit;gc0(y);if(aktif()&&serit===o&&Math.abs(o+y)<=1){tamSerit=y;tamSure=.25}};
 const e0=egil;
-egil=()=>{if(aktif()&&yuk>taban+5)takla=.45;e0()};
+egil=()=>{if(aktif()&&yuk>taban+5)takla=.45,tamKay=true;e0()};
 $("egil").onpointerdown=()=>egil();
 
 const b0=basla;
-basla=async()=>{await b0();sb=[];ogeler=[];t={};taban=0;takip=0;takla=0;kamera=0;hizli=false;desen=AYAR.levels.ilkDesen;guc=7};
+basla=async()=>{await b0();sb=[];ogeler=[];t={};taban=0;takip=0;takla=0;kamera=0;tamKay=false;tamSure=0;hizli=false;desen=AYAR.levels.ilkDesen;guc=7};
 
 const d0=dortgen;
 dortgen=(renk,s1,s2,z1,z2)=>{

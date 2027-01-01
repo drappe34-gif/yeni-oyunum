@@ -1,1 +1,1 @@
-kizil-tilki.glb buraya gelecek (blender/export_tilki.py üretir). Dosya yokken oyun mevcut 2D tilkiyi çizer.
+kizil-tilki.glb buraya gelir (blender/export_eryndor.py). Yokken oyun 2D tilkiyi çizer.

@@ -1,0 +1,10 @@
+{"bolgeler":[
+{"ad":"Fenerli Vadiler","gok":"#f2b880","zemin":"#5d8a4a","dusman":["Gölge Kurt",60,8,20]},
+{"ad":"Şelaleli Harabeler","gok":"#8fc7d8","zemin":"#6f8f7a","dusman":["Taş Bekçi",90,12,35]},
+{"ad":"Kristal Orman","gok":"#6a5a9c","zemin":"#3f6a72","dusman":["Kristal Örümcek",120,15,50]},
+{"ad":"Lavlı Sınır","gok":"#5a2018","zemin":"#4a332c","dusman":["Köz Ruhu",160,19,70]},
+{"ad":"Boss Arenası","gok":"#241830","zemin":"#55485f","dusman":["Kadim Muhafız",900,30,500]}],
+"dallar":{"yakin":{"hafif":[3,18,0.5],"agir":[3.5,40,1.5],"yetenek":[5,60,6,20]},
+"menzil":{"hafif":[10,13,0.6],"agir":[10,30,1.8],"yetenek":[14,55,5,25]},
+"destek":{"hafif":[7,11,0.6],"agir":[7,24,1.8],"yetenek":[8,-45,7,30]}},
+"nadirlik":[["Sıradan",0.7,2],["Nadir",0.25,5],["Destansı",0.05,12]]}
