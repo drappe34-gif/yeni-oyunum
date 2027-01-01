@@ -1,0 +1,1 @@
+{"name":"eryndor","private":true,"scripts":{"start":"node server/server.js"}}
