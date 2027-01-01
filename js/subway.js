@@ -124,6 +124,7 @@ engelCiz=k=>{
  const[alt,ust]={b:[0,45],u:[70,150],c:[35,60]}[o.sb],renk={b:"#ff4d2e",u:"#ffd23f",c:"#c08bff"}[o.sb];
  for(const s of[a,b-.07])yuz("#222b45",[s,0,z],[s+.07,0,z],[s+.07,ust,z],[s,ust,z]);
  yuz(renk,[a,alt,z],[b,alt,z],[b,ust,z],[a,ust,z]);
+ for(let s=a+.06;s<b-.14;s+=.22)yuz("#fff9",[s,ust-9,z],[s+.09,ust-9,z],[s+.14,ust,z],[s+.05,ust,z]);
  const p=izdusum(o.s,(alt+ust)/2,z);x.fillStyle="#141a38";x.textAlign="center";x.font="bold "+30*p.k+"px sans-serif";x.fillText(o.sb==="u"?"▼":o.sb==="b"?"▲":"▲▼",p.x,p.y+10*p.k);
 };
 

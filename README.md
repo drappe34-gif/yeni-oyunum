@@ -7,3 +7,6 @@
 - Engeller: ▲ zıpla, ▼ kay, ▲▼ ikisi de olur; sarı rampalı vagonların üstünde koşulur
 
 Ayarlar: `levels.json`, `patterns.json` ([tip, şerit, uzaklık, uzunluk, rampa]; v vagon, b bariyer, u üst engel, c kombine), `themes.json`, `powerups.json`.
+
+## Görsel katman (js/gorsel.js)
+Paralaks arka plan, 5 orta plan yapı tipi, yakın çevre nesneleri, dünyaya göre hava parçacıkları, eklemli koşu/zıplama/kayma animasyonu, iniş sarsıntısı, son an kıvılcımı, geniş ekran yan panelleri.
