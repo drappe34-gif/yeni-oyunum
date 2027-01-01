@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"required":["seq","kabul","hasar","hedefCan"],"properties":{"seq":{"type":"integer"},"kabul":{"type":"boolean"},"hasar":{"type":"integer","minimum":0},"hedefCan":{"type":"integer","minimum":0}}}

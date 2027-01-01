@@ -1,0 +1,1 @@
+kizil-tilki.glb buraya gelir (blender/export_eryndor.py). Yokken oyun 2D tilkiyi çizer.
