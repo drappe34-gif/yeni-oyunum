@@ -4,7 +4,7 @@ const AYAR={
  patterns:[[["v",-1,0,600,1],["b",0,0],["u",1,0]],[["v",0,0,700,1],["c",-1,250],["b",1,250]],[["v",-1,0,500],["v",1,0,500],["c",0,200]],[["u",-1,0],["u",0,0],["b",1,0]],[["v",1,0,900,1],["v",0,450,600],["b",-1,300]],[["c",-1,0],["c",0,0],["c",1,0]]],
  levels:{"ilkDesen":3,"aralik":6,"enKisaAralik":3.5,"dunyaBasiAzalma":0.15,"gucAraligi":9},
  themes:{"travers":"#5b3a29","ray":"#e9eef5","vagon":[["#d7412f","#8f2418"],["#2f7fd7","#1a4d8a"],["#2faa66","#176b3d"],["#e0a21f","#93660a"]]}};
-for(const a in AYAR)fetch(a+".json").then(r=>r.ok?r.json():Promise.reject()).then(v=>AYAR[a]=v).catch(()=>{});
+for(const a in AYAR)fetch("data/"+a+".json").then(r=>r.ok?r.json():Promise.reject()).then(v=>AYAR[a]=v).catch(()=>{});
 const H_=90,P=()=>AYAR.powerups,aktif=()=>oyun&&!dur&&!reklamDurak;
 let sb=[],ogeler=[],t={},taban=0,desen=3,guc=7,takip=0,takla=0,kamera=0,hizli=false;
 
@@ -31,7 +31,8 @@ function desenKur(){
  let son=0;
  for(const[tip,s,dz,len=0,rampa]of d){
   const o={sb:tip,tur:"sb",s:s*ayna,z:UZAK+dz,len,rampa,renk:Math.floor(R()*4)};
-  sb.push(o);son=Math.max(son,dz+len);
+  o.hizli=tip==="v"&&!rampa&&R()<.5;sb.push(o);
+  if(tip==="b")for(let i=0;i<5;i++)coinler.push({s:o.s,z:o.z+(i-2)*80,y:30+90*Math.sin(Math.PI*i/4)});son=Math.max(son,dz+len);
   if(tip==="v")for(let i=220;i<len;i+=110)coinler.push({s:o.s,z:o.z+i,y:H_+30});
  }
  bekle=Math.max(bekle,1.2+son/700);
@@ -55,7 +56,7 @@ guncelle=dt=>{
  if(!oyun)return;
  const onceki=taban;taban=0;
  for(const o of sb){
-  o.z-=vz*dt;
+  o.z-=vz*dt*(o.hizli?1.3:1);
   const yan=Math.abs(tilki-o.s)<.6,ic=o.z<=30&&o.z+o.len>=-30;
   if(yan&&ic&&!o.vurdu&&!(t.jetpack>0)){
    if(o.sb==="v"){
@@ -78,6 +79,7 @@ guncelle=dt=>{
  if(t.x2>0)skor+=skor-s0;
 };
 
+window.RAY=()=>[sb,ogeler,t];
 const z0=zipla;
 zipla=()=>{
  if(!aktif())return;

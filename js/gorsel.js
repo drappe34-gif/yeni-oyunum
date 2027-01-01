@@ -37,6 +37,7 @@ cevre=(tema,D)=>{
 
 tilkiCiz=()=>{
  if(koruma>0&&Math.floor(koruma*10)%2)return;
+ if(window.govdeGizle)return;
  const hn=HN(),[,,,,kulak,kuyruk]=HAYVAN[hn],[k,krem,koyu]=hn?HAYVAN[hn].slice(1,4):RENK;
  const t=yol/28,kos=(1-hv)*(1-kv),bob=Math.abs(Math.sin(t))*5*kos,yatik=Math.max(-.22,Math.min(.22,kayma/2200));
  oval("#0005",TX,TY,32-Math.min(18,yuk/8),9);

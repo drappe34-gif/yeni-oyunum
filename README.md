@@ -1,12 +1,8 @@
-# Kızıl Tilki: Büyük Macera (raylı sürüm)
-`index.html` dosyasını açın. `file://` ile de çalışır (JSON okunamazsa `js/subway.js` içindeki yedek değerler kullanılır).
+# Kızıl Tilki: 3D raylı sürüm
+Yerel test: `python -m http.server 8000` veya `npx serve`. Vercel: klasörü statik site olarak yükleyin.
 
-- Kaydır / ok tuşları / WASD: şerit, zıplama, çift zıplama, hızlı iniş ve kayma
-- H veya Kaykay düğmesi: 2 mermi karşılığı, 8 sn boyunca tek çarpmayı karşılar
-- X / sol tık: ateş
-- Engeller: ▲ zıpla, ▼ kay, ▲▼ ikisi de olur; sarı rampalı vagonların üstünde koşulur
+GLB: `blender -b "C:\ERYNDOR_3D\Characters\Eryndor_KizilTilki_Model_v3.blend" -P blender\export_tilki.py -- "%CD%\assets\kizil-tilki.glb"` (proje klasöründe, cmd).
+Beklenen klipler (ad içinde geçmesi yeterli): Run, Jump, Roll, Slide, Hit, Happy. Eksik klip için Run oynar; kayma ve takla kodla taklit edilir.
 
-Ayarlar: `levels.json`, `patterns.json` ([tip, şerit, uzaklık, uzunluk, rampa]; v vagon, b bariyer, u üst engel, c kombine), `themes.json`, `powerups.json`.
-
-## Görsel katman (js/gorsel.js)
-Paralaks arka plan, 5 orta plan yapı tipi, yakın çevre nesneleri, dünyaya göre hava parçacıkları, eklemli koşu/zıplama/kayma animasyonu, iniş sarsıntısı, son an kıvılcımı, geniş ekran yan panelleri.
+3D model yalnızca varsayılan kırmızı tilkide kullanılır; diğer karakter/hayvanlar 2D çizilir. Three.js r128 CDN'den yüklenir; internet veya WebGL yoksa oyun 2D çalışır. CDN'e izin vermeyen portallar için iki dosyayı projeye kopyalayın.
+Kontroller: A/D, ←/→, W/Boşluk/↑, S/↓, H kaykay, X/sol tık ateş, mobilde kaydırma.
